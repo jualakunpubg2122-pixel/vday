@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine Ade 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#ffe6f0,#ffd6eb,#ffcce6);
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+}
+
+.container{
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(12px);
+  padding:40px;
+  max-width:750px;
+  width:100%;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+  line-height:1.9;
+  font-size:18px;
+  color:#444;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:30px;
+  color:#e75480;
+}
+
+.section{
+  margin-bottom:35px;
+}
+
+.center{
+  text-align:center;
+}
+
+.highlight{
+  color:#e75480;
+  font-weight:600;
+}
+
+/* Falling Tulips */
+.tulip{
+  position:fixed;
+  top:-50px;
+  font-size:28px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform: translateY(0) rotate(0deg); opacity:0;}
+  10%{opacity:1;}
+  100%{transform: translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+.button-start{
+  position:fixed;
+  inset:0;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.button-start button{
+  padding:15px 30px;
+  border:none;
+  background:#e75480;
+  color:white;
+  font-size:18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="button-start" id="startScreen">
+  <button onclick="startMusic()">Klik dulu ya Ade 💗</button>
+</div>
+
+<audio id="music" loop>
+  <source src="sampai-jadi-debu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Happy Valentine 💗</h1>
+
+  <div class="section center">
+    To: adeee kesayangan aku tercinta ter ter ter pokonyamah
+  </div>
+
+  <div class="section center highlight">
+    happy valentine yaaa 💕
+  </div>
+
+  <div class="section">
+    hari ini mungkin banyak orang ngerayain dengan bunga dan coklat.
+    abang juga bawa itu buat ade.
+    tapi sebenernya yang paling pengen abang kasih bukan cuma itu sii,
+    abang pengen kasih ade bumbu pelengkap dari itu semua.
+  </div>
+
+  <div class="section">
+    abang seneng banget bisa jalan sejauh ini sama ade.
+    dari hari hari yang penuh tawa sampai momen yang bikin kita mikir dan belajar.
+    hubungan ini bukan cuma soal seneng-seneng,
+    tapi soal tumbuh bareng.
+  </div>
+
+  <div class="section">
+    abang mau ini jadi perjalanan yang panjang banget.
+    pelan tapi pasti.
+    kadang capek, tapi tetap saling genggam erat.
+  </div>
+
+  <div class="section">
+    abang pengen jadi tempat pulang buat ade.
+    tempat yang tenang.
+    tempat yang ga bikin ade mikir dua kali buat jadi diri sendiri.
+  </div>
+
+  <div class="section">
+    <span class="highlight">💖 yang pertama:</span><br>
+    kita selalu ngobrol baik baik bahkan pas beda pendapat.
+  </div>
+
+  <div class="section">
+    <span class="highlight">💖 kedua:</span><br>
+    kita belajar ngelola emosi dan jadi lebih baik dari kemarin.
+  </div>
+
+  <div class="section">
+    <span class="highlight">💖 ketiga:</span><br>
+    kita selalu ngerasa dihargai dan dipilih setiap hari.
+  </div>
+
+  <div class="section">
+    <span class="highlight">💖 keempat:</span><br>
+    kita tumbuh bareng tanpa saling ngehakimi.
+  </div>
+
+  <div class="section">
+    <span class="highlight">💖 kelima:</span><br>
+    kita tetap inget alasan kenapa milih satu sama lain dari awal.
+  </div>
+
+  <div class="section">
+    abang ga janji semuanya mudah.
+    tapi abang janji akan terus jaga hubungan ini.
+    jaga ade.
+    jaga kita.
+  </div>
+
+  <div class="section center">
+    kalo suatu hari ade nanya "abang masih milih ade ga?"
+    jawabannya tetap sama: <span class="highlight">iyaa sayangg. selalu.</span>
+  </div>
+
+  <div class="section center highlight">
+    i love u more more more 💗
+  </div>
+
+  <div class="section center">
+    happy V-Day my love
+  </div>
+
+</div>
+
+<script>
+function startMusic(){
+  document.getElementById('music').play();
+  document.getElementById('startScreen').style.display='none';
+}
+
+function createTulip(){
+  const tulip = document.createElement('div');
+  tulip.classList.add('tulip');
+  tulip.innerHTML = '🌷';
+  tulip.style.left = Math.random()*100 + 'vw';
+  tulip.style.animationDuration = (8 + Math.random()*5) + 's';
+  document.body.appendChild(tulip);
+
+  setTimeout(()=>{
+    tulip.remove();
+  },13000);
+}
+
+setInterval(createTulip,600);
+</script>
+
+</body>
+</html>
